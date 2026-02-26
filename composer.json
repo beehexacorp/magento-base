@@ -1,10 +1,10 @@
 {
-    "name": "beehexacorp/magento-base",
+    "name": "beehexa/magento-base",
     "type": "magento2-module",
     "version": "2.4.1",
     "description": "Beehexa base module.",
     "keywords": [
-        "beehexacorp",
+        "beehexa",
         "base-module",
         "magento2-module"
     ],
