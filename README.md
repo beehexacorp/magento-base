@@ -38,3 +38,8 @@ Store -> Configuration -> Beehexa Corp
 ## Specifications
  - Cronjob
 	- beehexa_base_fetching_news
+
+## More from Beehexa
+
+Part of Beehexa's open-source work:
+[Beehexa base module for Magento 2 on beehexa.com](https://www.beehexa.com/resources/open-source/magento-base/)
