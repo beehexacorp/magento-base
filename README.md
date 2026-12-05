@@ -1,45 +1,66 @@
-# Beehexa Magento 2 base module
+# Beehexa Base — Magento 2 module
 
-#### Website: https://www.beehexa.com/
+[![Latest Stable Version](https://img.shields.io/packagist/v/beehexacorp/magento-base.svg)](https://packagist.org/packages/beehexacorp/magento-base)
+[![Total Downloads](https://img.shields.io/packagist/dt/beehexacorp/magento-base.svg)](https://packagist.org/packages/beehexacorp/magento-base)
+[![PHP Version](https://img.shields.io/packagist/php-v/beehexacorp/magento-base.svg)](https://packagist.org/packages/beehexacorp/magento-base)
+[![License](https://img.shields.io/packagist/l/beehexacorp/magento-base.svg)](https://github.com/beehexacorp/magento-base/blob/master/LICENSE)
 
-``beehexa/magento-base``
+`beehexacorp/magento-base` is the shared foundation used by Beehexa's Magento 2 extensions
+([HexaSync connector](https://packagist.org/packages/beehexacorp/module-hexasync),
+[Webhook](https://packagist.org/packages/beehexacorp/module-webhook),
+[HexaSync Metrics](https://packagist.org/packages/beehexacorp/module-hexasync-metrics)).
+It adds the **Beehexa Corp** admin menu, a shared **Configuration** section, and a news fetcher — so the
+other modules plug in consistently.
 
-This is core modules for Beehexa's modules. Which adding Menu, Configuration section. 
+- **Website:** https://www.beehexa.com/
+- **Docs:** https://www.beehexa.com/resources/open-source/magento-base/
 
- - [Main Functionalities](#markdown-header-main-functionalities)
- - [Installation](#markdown-header-installation)
- - [Configuration](#markdown-header-configuration)
- - [Specifications](#markdown-header-specifications)
- 
-## Main Functionalities
- This is core modules for Beehexa's modules. 
- - Which adding Menu,
- - Configuration section. 
- - Fetching Beehexa News form Beehex
- 
+## Requirements
+
+| | Supported |
+|---|---|
+| Magento | 2.3 / 2.4 (`magento/framework >= 102.0`) |
+| PHP | 7.2, 8.0, 8.1 |
+
+## What it does
+
+- Registers the **Beehexa Corp** admin menu and shared configuration section used by all Beehexa modules.
+- Fetches Beehexa news into the admin (cron `beehexa_base_fetching_news`).
+
 ## Installation
-\* = in production please use the `--keep-generated` option
 
-### Type 1: Zip file
- - Unzip the zip file in `app/code/Beehexa`
- - Enable the module by running `php bin/magento module:enable Beehexa_Base`
- - Apply database updates by running `php bin/magento setup:upgrade`\*
- - Flush the cache by running `php bin/magento cache:flush`
+> In production add the `--keep-generated` option to `setup:upgrade`.
 
-### Type 2: Composer
- - Install the module composer by running `composer require beehexa/magento-base`
- - enable the module by running `php bin/magento module:enable Beehexa_Base`
- - apply database updates by running `php bin/magento setup:upgrade`\*
- - Flush the cache by running `php bin/magento cache:flush`
+### Composer (recommended)
+
+```bash
+composer require beehexacorp/magento-base
+php bin/magento module:enable Beehexa_Base
+php bin/magento setup:upgrade
+php bin/magento cache:flush
+```
+
+### Manual (zip)
+
+1. Unzip into `app/code/Beehexa/Base`.
+2. `php bin/magento module:enable Beehexa_Base`
+3. `php bin/magento setup:upgrade`
+4. `php bin/magento cache:flush`
 
 ## Configuration
-Store -> Configuration -> Beehexa Corp
 
-## Specifications
- - Cronjob
-	- beehexa_base_fetching_news
+`Stores > Configuration > Beehexa Corp`
 
 ## More from Beehexa
 
-Part of Beehexa's open-source work:
-[Beehexa base module for Magento 2 on beehexa.com](https://www.beehexa.com/resources/open-source/magento-base/)
+| Module | Purpose |
+|---|---|
+| [beehexacorp/module-hexasync](https://github.com/beehexacorp/magento-hexasync) | Connect Magento 2 to the HexaSync integration platform |
+| [beehexacorp/module-webhook](https://github.com/beehexacorp/magento2-webhook) | Push Magento events to any webhook endpoint |
+| [beehexacorp/module-hexasync-metrics](https://github.com/beehexacorp/module-hexasync-metrics) | HexaSync health dashboard and reports |
+
+Part of [Beehexa's open-source work](https://www.beehexa.com/resources/open-source/magento-base/).
+
+## License
+
+OSL-3.0 / AFL-3.0
