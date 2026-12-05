@@ -63,4 +63,4 @@ Part of [Beehexa's open-source work](https://www.beehexa.com/resources/open-sour
 
 ## License
 
-OSL-3.0 / AFL-3.0
+[MIT](LICENSE)
