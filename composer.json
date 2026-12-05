@@ -13,10 +13,7 @@
         "integration"
     ],
     "homepage": "https://www.beehexa.com/resources/open-source/magento-base/",
-    "license": [
-        "OSL-3.0",
-        "AFL-3.0"
-    ],
+    "license": "MIT",
     "authors": [
         {
             "name": "Beehexa",
