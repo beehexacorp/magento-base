@@ -19,7 +19,7 @@ class Data extends AbstractHelper
      */
     public function isEnabled() :bool
     {
-        return $this->getConfigFlag(self::XML_CONFIG_NEWS_ENABLE);
+        return $this->scopeConfig->isSetFlag(self::XML_CONFIG_NEWS_ENABLE);
     }
 
     /**
