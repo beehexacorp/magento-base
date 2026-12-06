@@ -7,6 +7,8 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
     <group id="default">
-        <job name="beehexa_base_fetching_news" instance="Beehexa\Base\Cron\FetchingNews" method="fetchNewMessage" />
+        <job name="beehexa_base_fetching_news" instance="Beehexa\Base\Cron\FetchingNews" method="fetchNewMessage">
+            <schedule>0 3 * * *</schedule>
+        </job>
     </group>
 </config>

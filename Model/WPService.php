@@ -46,7 +46,7 @@ class WPService implements WPServiceInterface
          */
         $postApi = $this->WPEntityApiFactory->create();
         $postApi->limit($limit);
-        $postApi->page($limit);
+        $postApi->page($page);
         $postApi->order('id');
         $response = $postApi->get(WPEntityApi::ENTITY_POST);
         $postCollection = [];
