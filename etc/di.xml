@@ -27,4 +27,10 @@
             <argument name="logger" xsi:type="object">BeehexaVirtualLogger</argument>
         </arguments>
     </type>
+
+    <type name="Beehexa\Base\Cron\FetchingNews">
+        <arguments>
+            <argument name="logger" xsi:type="object">BeehexaVirtualLogger</argument>
+        </arguments>
+    </type>
 </config>

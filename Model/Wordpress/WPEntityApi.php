@@ -142,14 +142,13 @@ class WPEntityApi
      * @param string $entityType
      * @return array
      * @throws LocalizedException
-     * @throws \HttpResponseException
      */
     public function get(string $entityType): array
     {
         $baseURL = static::BEEHEXA_BASE_URL;
         $params = $this->getRequestParams();
         $url = implode('', [
-            $baseURL,
+            rtrim($baseURL, '/'),
             $this->getRequestPath($entityType),
             '?',
             http_build_query($params)
@@ -161,7 +160,7 @@ class WPEntityApi
                 'status' => $responseStatus
             ]);
 
-            throw new \HttpResponseException(__("Error while calling the API, Status %s", $responseStatus));
+            throw new LocalizedException(__("Error while calling the API, Status %1", $responseStatus));
         }
         return json_decode($this->client->getBody(), true);
     }

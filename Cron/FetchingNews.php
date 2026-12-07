@@ -6,8 +6,10 @@
 
 namespace Beehexa\Base\Cron;
 
+use Beehexa\Base\Helper\Data;
 use Beehexa\Base\Model\Message\AdminNotifierInterface;
 use Beehexa\Base\Model\PostManagement;
+use Psr\Log\LoggerInterface;
 
 class FetchingNews
 {
@@ -22,15 +24,31 @@ class FetchingNews
     protected AdminNotifierInterface $notifier;
 
     /**
+     * @var Data
+     */
+    protected Data $helper;
+
+    /**
+     * @var LoggerInterface
+     */
+    protected LoggerInterface $logger;
+
+    /**
      * @param AdminNotifierInterface $notifier
      * @param PostManagement         $postManagement
+     * @param Data                   $helper
+     * @param LoggerInterface        $logger
      */
     public function __construct(
         AdminNotifierInterface $notifier,
-        PostManagement         $postManagement
+        PostManagement         $postManagement,
+        Data                   $helper,
+        LoggerInterface        $logger
     ) {
         $this->postManagement = $postManagement;
         $this->notifier = $notifier;
+        $this->helper = $helper;
+        $this->logger = $logger;
     }
 
     /**
@@ -40,7 +58,15 @@ class FetchingNews
      */
     public function fetchNewMessage(): void
     {
-        $newestPost = $this->postManagement->getTheNewestPost();
+        if (!$this->helper->isEnabled()) {
+            return;
+        }
+        try {
+            $newestPost = $this->postManagement->getTheNewestPost();
+        } catch (\Exception $e) {
+            $this->logger->info('Beehexa news: could not fetch posts', ['error' => $e->getMessage()]);
+            return;
+        }
         if ($newestPost && $newestPost->getId()) {
             $this->postManagement->savePost($newestPost);
             $this->notifier->push($newestPost);
