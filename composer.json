@@ -2,7 +2,7 @@
     "name": "beehexacorp/magento-base",
     "type": "magento2-module",
     "version": "2.2.2",
-    "description": "Base module for Beehexa's Magento 2 extensions - adds the Beehexa admin menu, shared configuration section and news fetcher. Required by the HexaSync and Webhook modules.",
+    "description": "Shared foundation for Beehexa's Magento 2 modules: the Beehexa Corp admin menu, a shared configuration section and a news fetcher.",
     "keywords": [
         "magento2-module",
         "magento2",
