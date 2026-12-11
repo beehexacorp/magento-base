@@ -1,13 +1,13 @@
 # Beehexa Base — Magento 2 module
 
-[![Latest Stable Version](https://img.shields.io/packagist/v/beehexacorp/magento-base.svg)](https://packagist.org/packages/beehexacorp/magento-base)
-[![Total Downloads](https://img.shields.io/packagist/dt/beehexacorp/magento-base.svg)](https://packagist.org/packages/beehexacorp/magento-base)
-[![PHP Version](https://img.shields.io/packagist/php-v/beehexacorp/magento-base.svg)](https://packagist.org/packages/beehexacorp/magento-base)
+[![Latest Stable Version](https://img.shields.io/packagist/v/beehexa/magento-base.svg)](https://packagist.org/packages/beehexa/magento-base)
+[![Total Downloads](https://img.shields.io/packagist/dt/beehexa/magento-base.svg)](https://packagist.org/packages/beehexa/magento-base)
+[![PHP Version](https://img.shields.io/packagist/php-v/beehexa/magento-base.svg)](https://packagist.org/packages/beehexa/magento-base)
 [![License](https://img.shields.io/github/license/beehexacorp/magento-base.svg)](LICENSE)
 
-`beehexacorp/magento-base` is the shared foundation used by Beehexa's Magento 2 extensions
-([HexaSync connector](https://packagist.org/packages/beehexacorp/module-hexasync),
-[Webhook](https://packagist.org/packages/beehexacorp/module-webhook)): it adds the **Beehexa** configuration tab with
+`beehexa/magento-base` is the shared foundation used by Beehexa's Magento 2 extensions
+([HexaSync connector](https://packagist.org/packages/beehexa/module-hexasync),
+[Webhook](https://packagist.org/packages/beehexa/module-webhook)): it adds the **Beehexa** configuration tab with
 the **Beehexa Corp** section that the other modules put their settings in, plus a news fetcher, so the other modules
 plug in consistently.
 
@@ -30,7 +30,7 @@ The 2.4.x releases on Packagist are built from the `2.4.6` branch and require PH
 ### Composer (recommended)
 
 ```bash
-composer require beehexacorp/magento-base
+composer require beehexa/magento-base
 php bin/magento module:enable Beehexa_Base
 php bin/magento setup:upgrade
 php bin/magento cache:flush
@@ -67,9 +67,9 @@ The HexaSync and Webhook modules add their own groups to this section.
 
 | Module | Purpose |
 |---|---|
-| [beehexacorp/module-hexasync](https://github.com/beehexacorp/magento-hexasync) | Connect Magento 2 to the HexaSync integration platform |
-| [beehexacorp/module-webhook](https://github.com/beehexacorp/magento2-webhook) | Push Magento events to any webhook endpoint |
-| [beehexacorp/module-hexasync-metrics](https://github.com/beehexacorp/module-hexasync-metrics) | HexaSync health dashboard and reports |
+| [beehexa/module-hexasync](https://github.com/beehexacorp/magento-hexasync) | Connect Magento 2 to the HexaSync integration platform |
+| [beehexa/module-webhook](https://github.com/beehexacorp/magento2-webhook) | Push Magento events to any webhook endpoint |
+| [beehexa/module-hexasync-metrics](https://github.com/beehexacorp/module-hexasync-metrics) | HexaSync health dashboard and reports |
 
 Part of [Beehexa's open-source work](https://www.beehexa.com/resources/open-source/magento-base/).
 

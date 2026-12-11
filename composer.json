@@ -1,5 +1,5 @@
 {
-    "name": "beehexacorp/magento-base",
+    "name": "beehexa/magento-base",
     "type": "magento2-module",
     "version": "2.2.2",
     "description": "Shared foundation for Beehexa's Magento 2 modules: the Beehexa Corp admin menu, a shared configuration section and a news fetcher.",
