@@ -1,8 +1,8 @@
 {
     "name": "beehexa/magento-base",
     "type": "magento2-module",
-    "version": "2.4.2",
-    "description": "Beehexa base module.",
+    "version": "2.4.3",
+    "description": "Shared foundation for Beehexa's Magento 2 modules: the Beehexa configuration section, the HexaSync admin menu and a shared logger.",
     "keywords": [
         "beehexa",
         "base-module",
