@@ -18,10 +18,8 @@ so the other modules plug in consistently.
 
 | | Supported |
 |---|---|
-| Magento | 2.3 / 2.4 (`magento/framework >= 102.0`) |
-| PHP | 8.0 or later. `composer.json` on this branch allows `~7.2 \|\| ~8.0 \|\| ~8.1`, but the code uses PHP 8.0 features (`mixed` return type in `Helper/Data.php`) |
-
-The 2.4.x releases on Packagist are built from the `2.4.6` branch and require PHP 8.2 or later (`~8.2\|\|~8.3\|\|~8.4`).
+| Magento | 2.4 (`magento/framework >= 102.0`) |
+| PHP | 8.2, 8.3, 8.4 |
 
 ## Installation
 
@@ -56,12 +54,17 @@ Magento hides the section while it has no groups.
   modules.
 - **Shared logger and helper:** the `BeehexaVirtualLogger` virtual type writes to `var/log/beehexa.log`;
   `Beehexa\Base\Helper\Data` reads values under the `beehexa/` config prefix.
-- **Admin menu:** the 2.4.x releases (`2.4.6` branch) also add the top-level **HexaSync** admin menu that the HexaSync
-  module's Sync Log page sits under.
+- **Admin menu:** the top-level **HexaSync** admin menu (`Beehexa_Base::top_level`) that the HexaSync module's
+  Sync Log page sits under.
 
 ## Changelog
 
-### 2.3.3
+### 2.4.4
+
+- `master` now carries the full module: the `2.4.6` branch (HexaSync admin menu, PHP 8.2+) is merged in and releases
+  are cut from `master` from here on.
+
+### 2.4.3 / 2.3.3
 
 - Removed the "Fetching Beehexa's News" feature (cron job `beehexa_base_fetching_news`, the admin notification and
   the **Enable** setting). It read posts from the WordPress REST API on beehexa.com, which no longer runs WordPress.

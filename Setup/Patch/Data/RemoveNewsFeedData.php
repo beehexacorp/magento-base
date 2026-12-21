@@ -20,23 +20,13 @@ class RemoveNewsFeedData implements DataPatchInterface
     private const XML_CONFIG_NEWS_ENABLE = 'beehexa/news/enable';
 
     /**
-     * @var FlagManager
-     */
-    private FlagManager $flagManager;
-
-    /**
-     * @var WriterInterface
-     */
-    private WriterInterface $configWriter;
-
-    /**
      * @param FlagManager $flagManager
      * @param WriterInterface $configWriter
      */
-    public function __construct(FlagManager $flagManager, WriterInterface $configWriter)
-    {
-        $this->flagManager = $flagManager;
-        $this->configWriter = $configWriter;
+    public function __construct(
+        private readonly FlagManager $flagManager,
+        private readonly WriterInterface $configWriter
+    ) {
     }
 
     /**
