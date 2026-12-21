@@ -8,8 +8,8 @@
 `beehexa/magento-base` is the shared foundation used by Beehexa's Magento 2 extensions
 ([HexaSync connector](https://packagist.org/packages/beehexa/module-hexasync),
 [Webhook](https://packagist.org/packages/beehexa/module-webhook)): it adds the **Beehexa** configuration tab with
-the **Beehexa Corp** section that the other modules put their settings in, plus a news fetcher, so the other modules
-plug in consistently.
+the **Beehexa Corp** section that the other modules put their settings in, plus a shared logger and config helper,
+so the other modules plug in consistently.
 
 - **Website:** https://www.beehexa.com/
 - **Docs:** https://www.beehexa.com/resources/open-source/magento-base/
@@ -47,21 +47,25 @@ php bin/magento cache:flush
 
 `Stores > Configuration > Beehexa > Beehexa Corp`
 
-| Group | Field | Default |
-|---|---|---|
-| Fetching Beehexa's News | Enable (default scope only) | Yes |
-
-The HexaSync and Webhook modules add their own groups to this section.
+This module adds no settings of its own. The HexaSync and Webhook modules add their own groups to this section;
+Magento hides the section while it has no groups.
 
 ## Usage
 
 - **Configuration tab and section:** the `beehexa` tab and section in `etc/adminhtml/system.xml`, shared by all Beehexa
   modules.
-- **News fetcher:** the cron job `beehexa_base_fetching_news` reads posts from the WordPress REST API on beehexa.com
-  and shows the newest as an admin notification. The job has no schedule in `etc/crontab.xml`, the job does not check
-  the **Enable** setting, and beehexa.com no longer serves that API, so it does not deliver news at the moment.
+- **Shared logger and helper:** the `BeehexaVirtualLogger` virtual type writes to `var/log/beehexa.log`;
+  `Beehexa\Base\Helper\Data` reads values under the `beehexa/` config prefix.
 - **Admin menu:** the 2.4.x releases (`2.4.6` branch) also add the top-level **HexaSync** admin menu that the HexaSync
   module's Sync Log page sits under.
+
+## Changelog
+
+### 2.3.0
+
+- Removed the "Fetching Beehexa's News" feature (cron job `beehexa_base_fetching_news`, the admin notification and
+  the **Enable** setting). It read posts from the WordPress REST API on beehexa.com, which no longer runs WordPress.
+  A data patch removes the stored last post and the old config value on `setup:upgrade`.
 
 ## More from Beehexa
 
