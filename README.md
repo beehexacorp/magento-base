@@ -61,7 +61,7 @@ Magento hides the section while it has no groups.
 
 ## Changelog
 
-### 2.3.0
+### 2.3.3
 
 - Removed the "Fetching Beehexa's News" feature (cron job `beehexa_base_fetching_news`, the admin notification and
   the **Enable** setting). It read posts from the WordPress REST API on beehexa.com, which no longer runs WordPress.

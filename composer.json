@@ -1,7 +1,7 @@
 {
     "name": "beehexa/magento-base",
     "type": "magento2-module",
-    "version": "2.3.0",
+    "version": "2.3.3",
     "description": "Shared foundation for Beehexa's Magento 2 modules: the Beehexa configuration section, a shared logger and a config helper.",
     "keywords": [
         "magento2-module",
