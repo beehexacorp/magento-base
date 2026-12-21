@@ -19,7 +19,7 @@ so the other modules plug in consistently.
 | | Supported |
 |---|---|
 | Magento | 2.4 (`magento/framework >= 102.0`) |
-| PHP | 8.2, 8.3, 8.4 |
+| PHP | 8.2, 8.3, 8.4, 8.5 |
 
 ## Installation
 
@@ -58,6 +58,10 @@ Magento hides the section while it has no groups.
   Sync Log page sits under.
 
 ## Changelog
+
+### 2.4.5
+
+- Allow PHP 8.5 (`~8.5.0`), as required by the Magento Marketplace validator for Magento 2.4.9.
 
 ### 2.4.4
 

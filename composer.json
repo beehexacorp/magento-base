@@ -1,7 +1,7 @@
 {
     "name": "beehexa/magento-base",
     "type": "magento2-module",
-    "version": "2.4.4",
+    "version": "2.4.5",
     "description": "Shared foundation for Beehexa's Magento 2 modules: the Beehexa configuration section, the HexaSync admin menu, a shared logger and a config helper.",
     "keywords": [
         "magento2-module",
@@ -29,7 +29,7 @@
         "docs": "https://www.beehexa.com/resources/open-source/magento-base/"
     },
     "require": {
-        "php": "~8.2 || ~8.3 || ~8.4",
+        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
         "magento/framework": ">=102.0"
     },
     "autoload": {
