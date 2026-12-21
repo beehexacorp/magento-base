@@ -4,37 +4,50 @@
 
 ``beehexa/magento-base``
 
-This is core modules for Beehexa's modules. Which adding Menu, Configuration section. 
+Shared foundation for Beehexa's Magento 2 modules ([HexaSync connector](https://github.com/beehexacorp/magento-hexasync),
+[Webhook](https://github.com/beehexacorp/magento2-webhook)). It adds the pieces the other modules plug into:
 
- - [Main Functionalities](#markdown-header-main-functionalities)
- - [Installation](#markdown-header-installation)
- - [Configuration](#markdown-header-configuration)
- - [Specifications](#markdown-header-specifications)
- 
-## Main Functionalities
- This is core modules for Beehexa's modules. 
- - Which adding Menu,
- - Configuration section. 
- - Fetching Beehexa News form Beehex
- 
+ - the **Beehexa** configuration tab and the **Beehexa Corp** section (`Stores > Configuration > Beehexa > Beehexa Corp`);
+   the other modules add their own groups to this section,
+ - the top-level **HexaSync** admin menu that the HexaSync module's pages sit under,
+ - a shared logger (`BeehexaVirtualLogger`, writes to `var/log/beehexa.log`) and a small config helper
+   (`Beehexa\Base\Helper\Data`).
+
+## Requirements
+
+| | Supported |
+|---|---|
+| Magento | 2.4 (`magento/framework >= 102.0`) |
+| PHP | 8.2, 8.3, 8.4 |
+
 ## Installation
-\* = in production please use the `--keep-generated` option
 
-### Type 1: Zip file
- - Unzip the zip file in `app/code/Beehexa`
- - Enable the module by running `php bin/magento module:enable Beehexa_Base`
- - Apply database updates by running `php bin/magento setup:upgrade`\*
- - Flush the cache by running `php bin/magento cache:flush`
+> In production add the `--keep-generated` option to `setup:upgrade`.
 
-### Type 2: Composer
- - Install the module composer by running `composer require beehexa/magento-base`
- - enable the module by running `php bin/magento module:enable Beehexa_Base`
- - apply database updates by running `php bin/magento setup:upgrade`\*
- - Flush the cache by running `php bin/magento cache:flush`
+### Composer (recommended)
 
-## Configuration
-Store -> Configuration -> Beehexa Corp
+```bash
+composer require beehexa/magento-base
+php bin/magento module:enable Beehexa_Base
+php bin/magento setup:upgrade
+php bin/magento cache:flush
+```
 
-## Specifications
- - Cronjob
-	- beehexa_base_fetching_news
+### Manual (zip)
+
+1. Unzip into `app/code/Beehexa/Base`.
+2. `php bin/magento module:enable Beehexa_Base`
+3. `php bin/magento setup:upgrade`
+4. `php bin/magento cache:flush`
+
+## Changelog
+
+### 2.4.3
+
+- Removed the "Fetching Beehexa's News" feature (cron job `beehexa_base_fetching_news`, the admin notification and
+  the **Enable** setting). It read posts from the WordPress REST API on beehexa.com, which no longer runs WordPress.
+  A data patch removes the stored last post and the old config value on `setup:upgrade`.
+
+## License
+
+See `LICENSE.txt` (OSL-3.0) and `LICENSE_AFL.txt` (AFL-3.0).

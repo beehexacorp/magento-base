@@ -12,17 +12,6 @@ use Magento\Framework\App\Helper\AbstractHelper;
 class Data extends AbstractHelper
 {
     public const XML_CONFIG_PREFIX = 'beehexa';
-    public const XML_CONFIG_NEWS_ENABLE = 'beehexa/news/enable';
-
-    /**
-     * Get enabled
-     *
-     * @return bool
-     */
-    public function isEnabled() :bool
-    {
-        return $this->scopeConfig->isSetFlag(self::XML_CONFIG_NEWS_ENABLE);
-    }
 
     /**
      * Get config value
